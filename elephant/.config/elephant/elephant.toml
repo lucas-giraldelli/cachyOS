@@ -1,0 +1,3 @@
+# Launch every app from walker in its own systemd scope. Without this the apps
+# land in elephant.service's cgroup, so restarting elephant kills all of them.
+launch_prefix = "systemd-run --user --scope --collect --"

@@ -7,6 +7,9 @@ PartOf=graphical-session.target
 ExecStart=/usr/bin/elephant
 Restart=on-failure
 RestartSec=2
+# Apps launched before launch_prefix was set still live in this cgroup:
+# on restart, kill only elephant itself, never them.
+KillMode=process
 
 [Install]
 WantedBy=graphical-session.target
