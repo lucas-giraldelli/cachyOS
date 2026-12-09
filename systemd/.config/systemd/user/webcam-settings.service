@@ -1,0 +1,19 @@
+# EMEET C960: the factory defaults leave the face dark and reddish against a bright
+# room, and the camera can lose these values on replug or reboot.
+#
+# Besides the login (Install below), it also runs when the camera is plugged in. The
+# device name carries the camera's serial number, so that link is local, not in the repo:
+#   systemctl --user list-units --type=device | grep EMEET
+#   mkdir ~/.config/systemd/user/'<dev-snd-by\x2did-usb...EMEET...device>.wants'
+#   ln -s ../webcam-settings.service into that folder, then systemctl --user daemon-reload
+#   (systemctl add-wants refuses device units)
+[Unit]
+Description=Apply the picture settings of the EMEET C960 webcam
+
+[Service]
+Type=oneshot
+# The video node can show up a moment after the trigger; no camera at all is not an error.
+ExecStart=/bin/sh -c 'for i in 1 2 3 4 5; do for cam in /dev/v4l/by-id/*SmartCam_C960*-video-index0; do [ -e "$cam" ] && exec v4l2-ctl -d "$cam" -c backlight_compensation=65,gamma=115,contrast=28,saturation=54; done; sleep 1; done; exit 0'
+
+[Install]
+WantedBy=default.target
