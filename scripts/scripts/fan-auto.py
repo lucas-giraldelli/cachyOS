@@ -8,11 +8,12 @@ The fan goes on when any of these holds, and off once none has held for a while:
   - ComfyUI is running (MOSS, Hi3D and the rest of the asset pipeline run inside it),
     however it was started.
 
-It is edge-triggered: the plug is only switched when the wanted state changes, so
-turning the fan on or off by hand (app or button) sticks until the next change.
+The loop owns the plug: every SYNC seconds it reads the plug and puts it back to the
+wanted state, so a fan left on (by hand, or by a restart) goes off when all is calm
+(user's choice 2026-12-11: only this script switches the fan).
 
     fan-auto.py            # the loop (fan-auto.service)
-    fan-auto.py on|off     # switch by hand
+    fan-auto.py on|off     # switch by hand (the loop undoes it within SYNC seconds)
     fan-auto.py status     # plug state and what the loop would want now
 
 Plug id and local key come from ~/.config/tuya/devices.json (tinytuya Cloud export,
@@ -38,6 +39,7 @@ GPU_ON, GPU_OFF = 70, 60
 OFF_AFTER = 180  # seconds everything must stay calm before the fan goes off
 STEP = 5
 WINDOW = 12  # samples in the CPU average (STEP * WINDOW = 60 s)
+SYNC = 30  # seconds between checks of the plug's real state
 
 
 def log(msg):
@@ -120,16 +122,17 @@ def reasons(cpu_avg, gpu, comfy, fan_wanted):
 def loop():
     plug = Plug()
     cpu = deque(maxlen=WINDOW)
-    wanted = None  # unknown until the first decision
+    wanted = False
     calm_since = None
-    pending = None  # a switch the plug has not acknowledged yet
+    next_sync = 0.0
     while True:
         try:
             cpu.append(cpu_temp())
             # Until a full minute is in, the CPU counts as calm: one 83 C spike at
             # start-up switched the fan on (2026-12-11).
-            cpu_avg = statistics.mean(cpu) if len(cpu) == WINDOW else 0.0
-            why = reasons(cpu_avg, gpu_temp(), comfy_running(), bool(wanted))
+            full = len(cpu) == WINDOW
+            cpu_avg = statistics.mean(cpu) if full else 0.0
+            why = reasons(cpu_avg, gpu_temp(), comfy_running(), wanted)
         except Exception as e:  # sensors glitch: skip the sample
             log(f"sample failed: {e}")
             time.sleep(STEP)
@@ -138,23 +141,26 @@ def loop():
         now = time.monotonic()
         if why:
             calm_since = None
-            if wanted is not True:
-                wanted, pending = True, True
+            if not wanted:
+                wanted, next_sync = True, 0.0
                 log("fan on: " + ", ".join(why))
         else:
             calm_since = calm_since or now
-            if wanted is None:
-                wanted = False  # starting calm: leave the plug as it is
-            elif wanted and now - calm_since >= OFF_AFTER:
-                wanted, pending = False, False
+            if wanted and now - calm_since >= OFF_AFTER:
+                wanted, next_sync = False, 0.0
                 log("fan off: calm for 3 min")
 
-        if pending is not None:
+        # Enforce the wanted state; while calm, wait for a full minute of CPU
+        # samples first so a hot start-up does not switch the fan off and on.
+        if now >= next_sync and (wanted or full):
             try:
-                plug.set(pending)
-                pending = None
+                if plug.is_on() != wanted:
+                    plug.set(wanted)
+                    log(f"plug put back {'on' if wanted else 'off'}")
+                next_sync = now + SYNC
             except Exception as e:
-                log(f"switch failed, retrying: {e}")
+                log(f"plug check failed, retrying: {e}")
+                next_sync = now + STEP
         time.sleep(STEP)
 
 
