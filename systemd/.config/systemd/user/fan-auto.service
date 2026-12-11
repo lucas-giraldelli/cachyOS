@@ -1,0 +1,13 @@
+# Desk fan on the Tuya plug OFFICE2FAN: on when the CPU or GPU runs hot or ComfyUI
+# is running, off after 3 calm minutes. See ~/scripts/fan-auto.py.
+# Needs the tinytuya venv (~/.local/share/tinytuya-venv) and ~/.config/tuya/devices.json.
+[Unit]
+Description=Switch the desk fan plug from CPU/GPU temperature and ComfyUI
+
+[Service]
+ExecStart=/home/lukesh/scripts/fan-auto.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
