@@ -8,6 +8,7 @@
 | [Farever](farever.md) | proton-cachyos | DX12 | |
 | [Deadlock](deadlock.md) | Proton | — | Left-handed IJKL keybinds |
 | [AION 2](aion2.md) | proton-cachyos-native | DX12 | |
+| [Path of Exile 2](poe2.md) | Proton - Experimental | — | Left-handed IJKL keybinds |
 
 ---
 
