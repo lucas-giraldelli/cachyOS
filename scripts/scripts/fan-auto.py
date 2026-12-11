@@ -126,7 +126,10 @@ def loop():
     while True:
         try:
             cpu.append(cpu_temp())
-            why = reasons(statistics.mean(cpu), gpu_temp(), comfy_running(), bool(wanted))
+            # Until a full minute is in, the CPU counts as calm: one 83 C spike at
+            # start-up switched the fan on (2026-12-11).
+            cpu_avg = statistics.mean(cpu) if len(cpu) == WINDOW else 0.0
+            why = reasons(cpu_avg, gpu_temp(), comfy_running(), bool(wanted))
         except Exception as e:  # sensors glitch: skip the sample
             log(f"sample failed: {e}")
             time.sleep(STEP)
