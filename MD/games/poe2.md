@@ -44,7 +44,7 @@ Values are Windows virtual-key codes; an optional second number is a modifier
 | Temporary skills | 6, R |
 | Weapon swap | X |
 | Portal scroll | V |
-| Map | E |
+| Overlay map | Y |
 | Inventory / character | ; / . |
 | Skills panel | ] |
 | Passive tree | [ + modifier 3 |
