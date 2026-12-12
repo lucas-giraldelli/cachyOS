@@ -207,16 +207,26 @@ hl.config({
 -- (ALT+N out of a game) dropped the ALT and typed the next digit as text. Wait
 -- until no modifier is down before switching.
 local modifierKeys = { "Alt_L", "Alt_R", "Control_L", "Control_R", "Shift_L", "Shift_R", "Super_L", "Super_R" }
+-- Only the latest request counts: a retry still waiting for a modifier from an
+-- earlier focus change must not apply its stale variant afterwards (it left
+-- the dead keys off outside the game).
 local kbVariantTimer
-function SetKbVariant(variant)
+local kbVariantWanted
+local function applyKbVariant()
     for _, key in ipairs(modifierKeys) do
         if hl.is_key_down(key) then
-            kbVariantTimer = hl.timer(function() SetKbVariant(variant) end, { timeout = 50, type = "oneshot" })
+            kbVariantTimer = hl.timer(applyKbVariant, { timeout = 50, type = "oneshot" })
             return
         end
     end
     kbVariantTimer = nil
-    hl.config({ input = { kb_variant = variant } })
+    hl.config({ input = { kb_variant = kbVariantWanted } })
+end
+function SetKbVariant(variant)
+    kbVariantWanted = variant
+    if not kbVariantTimer then
+        applyKbVariant()
+    end
 end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
