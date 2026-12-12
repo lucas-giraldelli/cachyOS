@@ -36,7 +36,8 @@ Values are Windows virtual-key codes; an optional second number is a modifier
 | Action | Key |
 |--------|-----|
 | Move | I J K L |
-| Dodge roll | SPACE, H (H is forwarded as SPACE by the Hyprland game submap) |
+| Dodge roll | SPACE |
+| Dodge roll (no sprint) | H. Native second dodge key; a Hyprland bind that forwarded H as SPACE made the game miss mouse button releases |
 | Skills 1–3 | Left / middle / right mouse |
 | Skills 4–8 | A S D Q W |
 | Skills 9–13 | CTRL + A S D T F |
@@ -50,7 +51,7 @@ Values are Windows virtual-key codes; an optional second number is a modifier
 | Passive tree | [ + modifier 3 |
 | Atlas passives | P + modifier 3 |
 | Highlight (toggle) | G |
-| Challenges / market / expedition | H / / / B |
+| Challenges / market / expedition | unbound / / / B |
 | Skip encounter delay | T |
 
 ### Rules
