@@ -504,6 +504,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name   = "missioncenter-float",
+    match  = { class = "io.missioncenter.MissionCenter" },
+    float  = true,
+    size   = "1400 800",
+    center = true,
+})
+
+hl.window_rule({
     name   = "lazydocker-float",
     match  = { title = "lazydocker" },
     float  = true,
