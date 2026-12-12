@@ -36,7 +36,7 @@ Values are Windows virtual-key codes; an optional second number is a modifier
 | Action | Key |
 |--------|-----|
 | Move | I J K L |
-| Dodge roll | SPACE |
+| Dodge roll | SPACE, H (H is forwarded as SPACE by the Hyprland game submap) |
 | Skills 1–3 | Left / middle / right mouse |
 | Skills 4–8 | A S D Q W |
 | Skills 9–13 | CTRL + A S D T F |
