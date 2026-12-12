@@ -353,6 +353,18 @@ hl.define_submap("game", function()
     bindMediaKeys()
     -- Escape hatch if the watcher script dies while a game is focused
     hl.bind(mainMod .. " + escape", hl.dsp.submap("reset"))
+    -- Path of Exile 2 allows one key per action: H is a second dodge roll key.
+    -- Press and release are forwarded separately, so holding H sprints like
+    -- holding SPACE. Other games get a plain H.
+    local function hAsDodge(state)
+        return function()
+            local w = hl.get_active_window()
+            local key = (w and w.class == "steam_app_2694490") and "space" or "h"
+            hl.dispatch(hl.dsp.send_key_state({ mods = "", key = key, state = state }))
+        end
+    end
+    hl.bind("H", hAsDodge("down"))
+    hl.bind("H", hAsDodge("up"), { release = true })
 end)
 
 
