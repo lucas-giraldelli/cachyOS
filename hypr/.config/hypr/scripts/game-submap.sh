@@ -29,14 +29,14 @@ socat -U - UNIX-CONNECT:"$SOCK" | while IFS= read -r line; do
             if [[ "$class" == steam_app_* ]]; then
                 [ "$current" != game ] && hyprctl dispatch 'hl.dsp.submap("game")' > /dev/null
                 hyprctl eval 'hl.unbind("ALT + mouse:272"); hl.unbind("ALT + mouse:273")' > /dev/null
-                hyprctl eval 'hl.config({ input = { kb_variant = "" } })' > /dev/null
+                hyprctl eval 'SetKbVariant("")' > /dev/null
                 pkill -STOP -x mpvpaper
             else
                 if [ "$current" = game ]; then
                     hyprctl dispatch 'hl.dsp.submap("reset")' > /dev/null
                     hyprctl eval 'hl.bind("ALT + mouse:272", hl.dsp.window.drag(), { mouse = true }); hl.bind("ALT + mouse:273", hl.dsp.window.resize(), { mouse = true })' > /dev/null
                 fi
-                hyprctl eval 'hl.config({ input = { kb_variant = "intl" } })' > /dev/null
+                hyprctl eval 'SetKbVariant("intl")' > /dev/null
                 pkill -CONT -x mpvpaper
             fi
             ;;

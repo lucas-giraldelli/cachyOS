@@ -202,6 +202,23 @@ hl.config({
     },
 })
 
+-- Called by scripts/game-submap.sh to drop the dead keys while a game has focus.
+-- Changing the keymap resets the modifier state, so switching while ALT is held
+-- (ALT+N out of a game) dropped the ALT and typed the next digit as text. Wait
+-- until no modifier is down before switching.
+local modifierKeys = { "Alt_L", "Alt_R", "Control_L", "Control_R", "Shift_L", "Shift_R", "Super_L", "Super_R" }
+local kbVariantTimer
+function SetKbVariant(variant)
+    for _, key in ipairs(modifierKeys) do
+        if hl.is_key_down(key) then
+            kbVariantTimer = hl.timer(function() SetKbVariant(variant) end, { timeout = 50, type = "oneshot" })
+            return
+        end
+    end
+    kbVariantTimer = nil
+    hl.config({ input = { kb_variant = variant } })
+end
+
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.device({
