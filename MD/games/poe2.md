@@ -3,6 +3,23 @@
 **Steam AppID**: 2694490  
 **Proton**: Proton - Experimental
 
+## Launch options
+
+```
+PROTON_USE_XALIA=0 __GL_SHADER_DISK_CACHE_SIZE=12000000000 __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1 game-performance %command% --nologo --waitforpreload
+```
+
+- `PROTON_USE_XALIA=0`: turns off xalia, Proton's controller UI helper. It took ~10% of a
+  core while the game ran, and the game is played on keyboard and mouse.
+- `__GL_SHADER_DISK_CACHE_SIZE` / `__GL_SHADER_DISK_CACHE_SKIP_CLEANUP`: raise NVIDIA's shader
+  cache from the 1 GB default and stop the driver from pruning it. With these the in-game
+  stutter spikes went away (2026-12-12).
+- `game-performance`: CachyOS wrapper that switches to the performance power profile while
+  the game runs.
+- `--nologo` skips the intro videos; `--waitforpreload` finishes loading assets before the
+  login screen instead of hitching in game.
+- MangoHud is not used: spikes are watched with the game's own performance overlay.
+
 ## Keybinds (left-handed, IJKL)
 
 Same setup as [Deadlock](deadlock.md#keybinds-left-handed-ijkl): mouse in the left hand,
