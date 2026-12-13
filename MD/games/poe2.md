@@ -48,6 +48,17 @@ It only overwrites keys present in both files and keeps a `.ini.bak` next to the
 Values are Windows virtual-key codes; an optional second number is a modifier
 (`2` = CTRL; `3` is unconfirmed).
 
+### Other options a fresh prefix resets
+
+Not keybinds, but they live in the same config and go back to defaults with it:
+
+| Option (Options menu) | Config key | Want |
+|---|---|---|
+| UI → Output Dialogue To Chat | `output_all_dialogue_to_chat` | `true`: your character's and NPCs' lines also go to the Local chat |
+| UI → Subtitles | `enable_subtitles` | `true` |
+| Game → Hide Filtered Ground Items | `hide_all_filtered_ground_items` | `true`; turn off to see items the loot filter hides while holding ALT |
+| Game → Item Filter | (online filter) | `Acts`, synced from FilterBlade to the PoE account |
+
 ### Current layout (WASD mode)
 
 | Action | Key |
