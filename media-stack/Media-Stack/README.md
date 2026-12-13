@@ -38,7 +38,6 @@ them under one `/data` mount.
 | Jellyfin | 8096 | NVENC on RTX 4080. Breaks on NVIDIA driver updates — regenerate the CDI spec. |
 | Radarr | 7878 | Movies. Category `radarr`. |
 | Sonarr | 8989 | TV. Category `tv-sonarr`. Root folder `/data/media/shows`. |
-| Bazarr | 6767 | Subtitles. |
 | qBittorrent | 8081 | Download client (admin login). Save path `/data/downloads`. |
 | cloudflared | — | Cloudflare Tunnel for remote access. |
 

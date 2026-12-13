@@ -80,27 +80,6 @@ services:
       - "traefik.http.routers.sonarr.rule=Host(`sonarr.local`)"
       - "traefik.http.services.sonarr.loadbalancer.server.port=8989"
 
-  # Subtitles: Bazarr
-  bazarr:
-    image: lscr.io/linuxserver/bazarr:latest
-    container_name: bazarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=America/Cuiaba
-    volumes:
-      - /home/lukesh/media-stack-config/bazarr:/config
-      - /mnt/main/Media-Stack/data/media:/data/media
-    ports:
-      - 6767:6767
-    restart: unless-stopped
-    networks:
-      - shared
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.bazarr.rule=Host(`bazarr.local`)"
-      - "traefik.http.services.bazarr.loadbalancer.server.port=6767"
-
   # VPN gateway for qBittorrent — AirVPN (Brazil) over WireGuard.
   # Provides a public IP + forwarded port to defeat the ISP CGNAT, and acts as a
   # kill-switch: if the tunnel drops, qBittorrent loses all network (no IP leak).
