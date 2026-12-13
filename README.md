@@ -66,11 +66,10 @@ System files under `system` must be copied with root privileges, for example:
 sudo install -Dm644 system/etc/tmpfiles.d/x11.conf /etc/tmpfiles.d/x11.conf
 ```
 
-After linking user units, reload systemd and enable the timers that are required:
+After linking user units, reload systemd:
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable --now arr-stall-requeue.timer
 ```
 
 The launcher needs `walker` from the CachyOS repositories and Elephant with its providers from the AUR:
@@ -87,7 +86,6 @@ Credentials are never committed. Files named `.env` are ignored by Git, and each
 
 | File | Used by | Template |
 |------|---------|----------|
-| `scripts/scripts/.env` | `arr-stall-requeue.service` | `scripts/scripts/.env.example` |
 | `media-stack/Media-Stack/.env` | Docker Compose (VPN and tunnel credentials) | Variables referenced in `docker-compose.yml` |
 | `~/.config/tracker-upload/config.json` | `scripts/scripts/tracker-upload.py` (tracker, image host, TMDB and qBittorrent keys) | The header of the script |
 

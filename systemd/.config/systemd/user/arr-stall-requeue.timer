@@ -1,9 +1,0 @@
-[Unit]
-Description=Run arr-stall-requeue every 30 minutes
-
-[Timer]
-OnBootSec=5min
-OnUnitActiveSec=30min
-
-[Install]
-WantedBy=timers.target
