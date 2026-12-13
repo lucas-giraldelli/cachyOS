@@ -80,26 +80,6 @@ services:
       - "traefik.http.routers.sonarr.rule=Host(`sonarr.local`)"
       - "traefik.http.services.sonarr.loadbalancer.server.port=8989"
 
-  # Indexer (Trackers): Prowlarr
-  prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest
-    container_name: prowlarr
-    environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=America/Cuiaba
-    volumes:
-      - /home/lukesh/media-stack-config/prowlarr:/config
-    ports:
-      - 9696:9696
-    restart: unless-stopped
-    networks:
-      - shared
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.prowlarr.rule=Host(`prowlarr.local`)"
-      - "traefik.http.services.prowlarr.loadbalancer.server.port=9696"
-
   # Subtitles: Bazarr
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
@@ -123,7 +103,7 @@ services:
 
   # Requests & Discovery: Jellyseerr
   jellyseerr:
-    image: fallenbagel/jellyseerr:latest
+    image: ghcr.io/seerr-team/seerr:latest
     container_name: jellyseerr
     environment:
       - LOG_LEVEL=debug
@@ -204,45 +184,6 @@ services:
       gluetun:
         condition: service_healthy
     restart: unless-stopped
-
-  # Cloudflare Bypass: Flaresolverr
-  flaresolverr:
-    image: flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    environment:
-      - LOG_LEVEL=info
-      - TZ=America/Cuiaba
-    ports:
-      - 8191:8191
-    restart: unless-stopped
-    networks:
-      - shared
-
-  # In-Memory Database (for the Indexer)
-  redis:
-    image: redis:alpine
-    container_name: redis
-    restart: unless-stopped
-    networks:
-      - shared
-
-  # Custom Torrent Indexer
-  torrent-indexer:
-    image: felipemarinho97/torrent-indexer:latest
-    container_name: torrent-indexer
-    environment:
-      - LOG_LEVEL=1
-      - REDIS_HOST=redis
-      - FLARESOLVERR_ADDRESS=http://flaresolverr:8191
-      - TZ=America/Cuiaba
-    ports:
-      - 7006:7006
-    restart: unless-stopped
-    networks:
-      - shared
-    depends_on:
-      - redis
-      - flaresolverr
 
   # Remote Access: Cloudflare Tunnel
   cloudflared:
