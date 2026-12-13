@@ -166,6 +166,16 @@ services:
       - TZ=America/Cuiaba
     ports:
       - 8081:8081   # qBittorrent WebUI (served through gluetun's network namespace)
+    # The image checks every 5 s; each check is a docker exec that keeps containerd
+    # busy (~half a core on an idle PC). Check every 60 s, but every 5 s while starting
+    # so qBittorrent (depends_on: service_healthy) still comes up fast.
+    healthcheck:
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 5s
     restart: unless-stopped
     networks:
       shared:
