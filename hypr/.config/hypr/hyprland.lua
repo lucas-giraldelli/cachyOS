@@ -512,13 +512,15 @@ hl.window_rule({
 })
 
 -- Exiled Exchange 2 (PoE2 price checker, Ctrl+D over an item): a transparent overlay the
--- size of the screen. It must sit over the game on every workspace, with no frame or blur,
--- and never take focus just by appearing (the game keeps the keyboard until you click it).
+-- size of the screen, kept on the game's workspace (5), with no frame or blur. Never pin it
+-- and never let it take focus by itself: a focused or pinned full-screen overlay swallowed
+-- every click on every workspace (2026-12-13). Its panels get clicks only because the game
+-- under it is not real fullscreen (rule below).
 hl.window_rule({
     name             = "exiled-exchange-overlay",
     match            = { class = "exiled-exchange-2" },
     float            = true,
-    pin              = true,
+    workspace        = "5 silent",
     move             = "0 0",
     size             = "2560 1440",
     border_size      = 0,
@@ -526,6 +528,16 @@ hl.window_rule({
     no_blur          = true,
     no_anim          = true,
     no_initial_focus = true,
+})
+
+-- PoE2 runs borderless but Wine asks for real fullscreen. A fullscreen window keeps the
+-- focus from anything opened over it (the price overlay, Nemo, Mission Center), so the
+-- request is ignored: the game still covers the screen as a plain floating window, and
+-- VRR stays on (misc.vrr = 1 is not fullscreen-only).
+hl.window_rule({
+    name           = "poe2-no-fullscreen",
+    match          = { class = "steam_app_2694490" },
+    suppress_event = "fullscreen",
 })
 
 hl.window_rule({
