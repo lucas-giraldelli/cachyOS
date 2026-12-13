@@ -101,25 +101,6 @@ services:
       - "traefik.http.routers.bazarr.rule=Host(`bazarr.local`)"
       - "traefik.http.services.bazarr.loadbalancer.server.port=6767"
 
-  # Requests & Discovery: Jellyseerr
-  jellyseerr:
-    image: ghcr.io/seerr-team/seerr:latest
-    container_name: jellyseerr
-    environment:
-      - LOG_LEVEL=debug
-      - TZ=America/Cuiaba
-    volumes:
-      - /home/lukesh/media-stack-config/jellyseerr:/app/config
-    ports:
-      - 5055:5055
-    restart: unless-stopped
-    networks:
-      - shared
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.jellyseerr.rule=Host(`jellyseerr.local`)"
-      - "traefik.http.services.jellyseerr.loadbalancer.server.port=5055"
-
   # VPN gateway for qBittorrent — AirVPN (Brazil) over WireGuard.
   # Provides a public IP + forwarded port to defeat the ISP CGNAT, and acts as a
   # kill-switch: if the tunnel drops, qBittorrent loses all network (no IP leak).

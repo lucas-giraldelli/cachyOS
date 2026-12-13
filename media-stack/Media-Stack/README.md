@@ -39,7 +39,6 @@ them under one `/data` mount.
 | Radarr | 7878 | Movies. Category `radarr`. |
 | Sonarr | 8989 | TV. Category `tv-sonarr`. Root folder `/data/media/shows`. |
 | Bazarr | 6767 | Subtitles. |
-| Jellyseerr | 5055 | Requests/discovery. |
 | qBittorrent | 8081 | Download client (admin login). Save path `/data/downloads`. |
 | cloudflared | — | Cloudflare Tunnel for remote access. |
 
