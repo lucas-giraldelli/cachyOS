@@ -41,6 +41,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p ~/projects/smart-shell/shell -n")
     -- Wrayclast Exile price-check overlay (~/projects/wrayclast-exile), Ctrl+D in game
     hl.exec_cmd("qs -p ~/projects/wrayclast-exile/shell -n")
+    hl.exec_cmd("~/projects/wrayclast-exile/cli/target/release/wrayclast tray")
     -- hl.exec_cmd("mako") -- replaced by smart-shell's notification popups
     -- Static wallpaper
     -- hl.exec_cmd("awww-daemon && awww img ~/Pictures/pkmn.png")
@@ -373,6 +374,15 @@ end)
 -- (steam_app_*) has focus. Only these binds stay active (switch workspace, move
 -- the game to one, screenshot and recording, media keys), so every other ALT
 -- combo (ALT+Q close, ALT+WASD, ...) and F7 go to the game.
+-- Wrayclast Exile's price-check hotkey, from ~/.config/wrayclast/config.json
+local function wrayclastHotkey()
+    local f = io.open(os.getenv("HOME") .. "/.config/wrayclast/config.json", "r")
+    if not f then return "CTRL + D" end
+    local text = f:read("a")
+    f:close()
+    return text:match('"hotkey"%s*:%s*"([^"]+)"') or "CTRL + D"
+end
+
 hl.define_submap("game", function()
     bindWorkspaceKeys()
     -- Screenshots and recording keep working over the game
@@ -380,8 +390,9 @@ hl.define_submap("game", function()
     hl.bind("ALT + Print", hl.dsp.exec_cmd(recordToggle))
     bindVolumeKeys()
     bindMediaKeys()
-    -- Price check of the hovered item (Wrayclast Exile overlay)
-    hl.bind("CTRL + D",    hl.dsp.exec_cmd("~/projects/wrayclast-exile/scripts/price-check.sh"))
+    -- Price check of the hovered item (Wrayclast Exile overlay); the key lives in
+    -- its config.json, changed from its tray icon
+    hl.bind(wrayclastHotkey(), hl.dsp.exec_cmd("~/projects/wrayclast-exile/scripts/price-check.sh"))
     -- Escape hatch if the watcher script dies while a game is focused
     hl.bind(mainMod .. " + escape", hl.dsp.submap("reset"))
 end)
