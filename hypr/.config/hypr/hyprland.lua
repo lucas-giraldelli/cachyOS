@@ -511,6 +511,23 @@ hl.window_rule({
     center = true,
 })
 
+-- Exiled Exchange 2 (PoE2 price checker, Ctrl+D over an item): a transparent overlay the
+-- size of the screen. It must sit over the game on every workspace, with no frame or blur,
+-- and never take focus just by appearing (the game keeps the keyboard until you click it).
+hl.window_rule({
+    name             = "exiled-exchange-overlay",
+    match            = { class = "exiled-exchange-2" },
+    float            = true,
+    pin              = true,
+    move             = "0 0",
+    size             = "2560 1440",
+    border_size      = 0,
+    no_shadow        = true,
+    no_blur          = true,
+    no_anim          = true,
+    no_initial_focus = true,
+})
+
 hl.window_rule({
     name   = "lazydocker-float",
     match  = { title = "lazydocker" },
