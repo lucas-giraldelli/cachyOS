@@ -96,3 +96,15 @@ Restrict the permissions of these files with `chmod 600`.
 ## Notes
 
 The `MD` directory documents recurring issues and their solutions, including Hyprland crashes, the Waybar system tray, NTFS mounts, PAM lockouts and the media stack. Entries in `MD/history` record the symptoms, the root cause and the fix for each incident.
+
+### CPU undervolt (5800X3D)
+
+Curve Optimizer -30 on all cores at boot, through the `ryzen_smu` module (AUR
+`ryzen_smu-dkms-git`) and [svenlange2/Ryzen-5800x3d-linux-undervolting](https://github.com/svenlange2/Ryzen-5800x3d-linux-undervolting)'s `ruv.py`:
+
+```bash
+sudo install -Dm644 ruv.py /usr/local/lib/ryzen-undervolt/ruv.py   # from that repo
+sudo install -Dm644 system/etc/modules-load.d/ryzen_smu.conf /etc/modules-load.d/ryzen_smu.conf
+sudo install -Dm644 system/etc/systemd/system/ryzen-undervolt.service /etc/systemd/system/ryzen-undervolt.service
+sudo systemctl enable --now ryzen-undervolt
+```
