@@ -99,7 +99,8 @@ The `MD` directory documents recurring issues and their solutions, including Hyp
 
 ### CPU undervolt (5800X3D)
 
-Curve Optimizer -30 on all cores at boot, through the `ryzen_smu` module (AUR
+Curve Optimizer -20 on all cores at boot (-30 froze the machine at idle
+with the screen off after ~10 h, 2026-12-13), through the `ryzen_smu` module (AUR
 `ryzen_smu-dkms-git`) and [svenlange2/Ryzen-5800x3d-linux-undervolting](https://github.com/svenlange2/Ryzen-5800x3d-linux-undervolting)'s `ruv.py`:
 
 ```bash
