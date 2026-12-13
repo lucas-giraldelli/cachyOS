@@ -39,6 +39,8 @@ hl.on("hyprland.start", function()
     -- `systemctl --user enable waybar.service`)
     -- hl.exec_cmd("systemctl --user start waybar.service")
     hl.exec_cmd("qs -p ~/projects/smart-shell/shell -n")
+    -- Wrayclast Exile price-check overlay (~/projects/wrayclast-exile), Ctrl+D in game
+    hl.exec_cmd("qs -p ~/projects/wrayclast-exile/shell -n")
     -- hl.exec_cmd("mako") -- replaced by smart-shell's notification popups
     -- Static wallpaper
     -- hl.exec_cmd("awww-daemon && awww img ~/Pictures/pkmn.png")
@@ -378,6 +380,8 @@ hl.define_submap("game", function()
     hl.bind("ALT + Print", hl.dsp.exec_cmd(recordToggle))
     bindVolumeKeys()
     bindMediaKeys()
+    -- Price check of the hovered item (Wrayclast Exile overlay)
+    hl.bind("CTRL + D",    hl.dsp.exec_cmd("~/projects/wrayclast-exile/scripts/price-check.sh"))
     -- Escape hatch if the watcher script dies while a game is focused
     hl.bind(mainMod .. " + escape", hl.dsp.submap("reset"))
 end)
@@ -438,6 +442,15 @@ hl.layer_rule({
     match        = { namespace = "smart-shell" },
     blur         = true,
     blur_popups  = true,
+    ignore_alpha = 0.2,
+})
+
+-- Wrayclast Exile price panel: blur behind it. The layer is full screen and transparent;
+-- ignore_alpha keeps the blur to the panel itself.
+hl.layer_rule({
+    name         = "wrayclast-blur",
+    match        = { namespace = "wrayclast" },
+    blur         = true,
     ignore_alpha = 0.2,
 })
 
