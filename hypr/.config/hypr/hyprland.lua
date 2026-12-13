@@ -445,13 +445,13 @@ hl.layer_rule({
     ignore_alpha = 0.2,
 })
 
--- Wrayclast Exile price panel: blur behind it. The layer is full screen and transparent;
--- ignore_alpha keeps the blur to the panel itself.
+-- Wrayclast Exile price panel: blur behind it. The layer is full screen: the panel is
+-- 85% opaque and the dim around the item 40%, so ignore_alpha 0.5 blurs the panel only.
 hl.layer_rule({
     name         = "wrayclast-blur",
     match        = { namespace = "wrayclast" },
     blur         = true,
-    ignore_alpha = 0.2,
+    ignore_alpha = 0.5,
 })
 
 -- walker: the same glass as the dock (its smart-shell theme)
