@@ -21,16 +21,25 @@ socat -U - UNIX-CONNECT:"$SOCK" | while IFS= read -r line; do
         submap\>\>*)
             current="${line#submap>>}"
             ;;
-        activewindow\>\>*)
-            class="${line#activewindow>>}"
-            class="${class%%,*}"
+        activewindow\>\>*|configreloaded\>\>*)
+            if [[ "$line" == configreloaded* ]]; then
+                # a reload restores the ALT+mouse binds and resets the submap
+                # while the game may still have focus: apply the game state again
+                class="$(hyprctl activewindow -j 2>/dev/null | sed -n 's/^ *"class": "\(.*\)",$/\1/p' | head -n1)"
+            else
+                class="${line#activewindow>>}"
+                class="${class%%,*}"
+            fi
+            # no window: the keyboard went to a layer surface (the price-check
+            # panel over the game takes it while open). Keep the game state.
+            [ -z "$class" ] && continue
             # Ask Hyprland for the real submap: a config reload resets it
             # without telling us. Only touch it when entering or leaving a
             # game, so a manually entered submap (e.g. resize) is left alone.
             current="$(hyprctl submap 2>/dev/null)"
             [ "$current" = default ] && current=""
-            # The price-check overlay (Exiled Exchange 2) sits over the game and
-            # often holds focus; it counts as the game, or ALT+click drags windows.
+            # A price-check overlay window (Exiled Exchange 2) over the game counts
+            # as the game, or ALT+click drags windows.
             if [[ "$class" == steam_app_* || "$class" == exiled-exchange-2 ]]; then
                 [ "$current" != game ] && hyprctl dispatch 'hl.dsp.submap("game")' > /dev/null
                 hyprctl eval 'hl.unbind("ALT + mouse:272"); hl.unbind("ALT + mouse:273")' > /dev/null
