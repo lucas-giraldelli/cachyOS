@@ -554,16 +554,6 @@ hl.window_rule({
     no_initial_focus = true,
 })
 
--- PoE2 runs borderless but Wine asks for real fullscreen. A fullscreen window keeps the
--- focus from anything opened over it (the price overlay, Nemo, Mission Center), so the
--- request is ignored: the game still covers the screen as a plain floating window, and
--- VRR stays on (misc.vrr = 1 is not fullscreen-only).
-hl.window_rule({
-    name           = "poe2-no-fullscreen",
-    match          = { class = "steam_app_2694490" },
-    suppress_event = "fullscreen",
-})
-
 hl.window_rule({
     name   = "lazydocker-float",
     match  = { title = "lazydocker" },
