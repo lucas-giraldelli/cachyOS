@@ -29,7 +29,9 @@ socat -U - UNIX-CONNECT:"$SOCK" | while IFS= read -r line; do
             # game, so a manually entered submap (e.g. resize) is left alone.
             current="$(hyprctl submap 2>/dev/null)"
             [ "$current" = default ] && current=""
-            if [[ "$class" == steam_app_* ]]; then
+            # The price-check overlay (Exiled Exchange 2) sits over the game and
+            # often holds focus; it counts as the game, or ALT+click drags windows.
+            if [[ "$class" == steam_app_* || "$class" == exiled-exchange-2 ]]; then
                 [ "$current" != game ] && hyprctl dispatch 'hl.dsp.submap("game")' > /dev/null
                 hyprctl eval 'hl.unbind("ALT + mouse:272"); hl.unbind("ALT + mouse:273")' > /dev/null
                 hyprctl eval 'SetKbVariant("")' > /dev/null
