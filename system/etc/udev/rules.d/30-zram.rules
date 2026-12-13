@@ -1,0 +1,7 @@
+# Overrides cachyos-settings' /usr/lib/udev/rules.d/30-zram.rules (same name wins).
+# That rule sets vm.swappiness=150 every time zram0 is initialised, which runs after
+# sysctl.d at boot (and again on any swapon), so /etc/sysctl.d/99-swappiness.conf
+# never stuck. With 150 the kernel swapped game memory into zram while the page
+# cache filled free RAM, which caused the PoE2 stutters. Keep 30 and keep zswap off.
+ACTION=="change", KERNEL=="zram0", ATTR{initstate}=="1", SYSCTL{vm.swappiness}="30", \
+    RUN+="/bin/sh -c 'echo N > /sys/module/zswap/parameters/enabled'"

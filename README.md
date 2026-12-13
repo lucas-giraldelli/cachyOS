@@ -108,3 +108,14 @@ sudo install -Dm644 system/etc/modules-load.d/ryzen_smu.conf /etc/modules-load.d
 sudo install -Dm644 system/etc/systemd/system/ryzen-undervolt.service /etc/systemd/system/ryzen-undervolt.service
 sudo systemctl enable --now ryzen-undervolt
 ```
+
+### Swappiness 30 with zram
+
+cachyos-settings' udev rule sets `vm.swappiness=150` whenever `zram0` is initialised,
+after `sysctl.d` has run, so a sysctl drop-in alone does not stick. Override the rule
+with one of the same name:
+
+```bash
+sudo install -Dm644 system/etc/udev/rules.d/30-zram.rules /etc/udev/rules.d/30-zram.rules
+sudo sysctl vm.swappiness=30
+```
