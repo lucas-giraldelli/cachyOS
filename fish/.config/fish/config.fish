@@ -9,7 +9,13 @@ end
 
 function pclaude
     set -x CLAUDE_CONFIG_DIR ~/.claude-personal
-    claude $argv
+    # Settings of this machine only, kept out of the repo. Subcommands do not take them.
+    set -l settings ~/.claude-personal/pclaude-settings.json
+    if not test -f $settings; or contains -- "$argv[1]" plugin mcp config update doctor install setup-token migrate-installer auth agents
+        claude $argv
+    else
+        claude --settings $settings $argv
+    end
 end
 
 function browser-stack
