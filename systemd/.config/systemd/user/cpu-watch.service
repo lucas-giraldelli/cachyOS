@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart background services stuck on a CPU core
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/cpu-watch.py
