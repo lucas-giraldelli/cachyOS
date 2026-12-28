@@ -25,6 +25,9 @@ fish exports, the WhatsApp launcher env and the packages were left behind.
 - Removed the `QT_IM_MODULE` / `XMODIFIERS` exports from `fish/config.fish`.
 - Removed `GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx` from `whatsapp.desktop`.
 - Uninstalled fcitx5 and added its packages to `IgnorePkg` in `/etc/pacman.conf`.
+- Removed `--enable-wayland-ime` from `~/.config/chromium-flags.conf` (not in this repo). It
+  hands dead-key composition to a Wayland input method; with none running, `'` + `c` gave
+  nothing in Chromium. Without it Chromium composes through `~/.XCompose` (`'` + `c` = `ç`).
 
 Dead keys outside games come from Hyprland's `us` + `intl` keymap alone; no input
 method is needed. The old variables stay in the environment until the next login,
