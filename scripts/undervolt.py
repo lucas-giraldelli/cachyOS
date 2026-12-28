@@ -2,7 +2,7 @@
 """Curve Optimizer for the 5800X3D, live (until reboot), via the ryzen_smu driver.
 
 Offsets are given as magnitudes and always applied as negative (an undervolt):
-  undervolt.py                 show each core's offset and the temperatures
+  undervolt.py  (or -l)        show each core's offset and the temperatures
   undervolt.py 15              all 8 cores at -15
   undervolt.py 15 0=10 3=12    all at -15, core 0 at -10, core 3 at -12
   undervolt.py reset           back to 0 on every core
@@ -147,7 +147,7 @@ def main(args):
 
     boot_only = "--boot" in args
     keep = boot_only or "--save" in args
-    args = [a for a in args if a not in ("--save", "--boot")]
+    args = [a for a in args if a not in ("--save", "--boot", "-l", "--list")]
 
     if not args:
         offsets = [get_offset(core) for core in range(CORES)]
