@@ -78,7 +78,8 @@ This file provides instructions and context for AI coding agents working on this
   lives in a room that can hit 38 °C, where a 78 °C `Tctl` idle reading is normal, not a fault.
 - The 5800X3D's stacked cache makes it spike hard and fast under bursty load; its thermal cap is 90 °C.
 - **Temperature history**: `temp-log.timer` (user unit, `scripts/scripts/temp-log.sh`) appends Tccd1, Tctl,
-  load, GPU temp/util/watts and the focused window class every minute to
+  load, GPU temp/util/watts, the focused window class and the outdoor temperature (Open-Meteo, same source
+  as the smart-shell weather widget) every minute to
   `~/.local/state/temp-log/YYYY-MM.csv` (12 months kept). `fan-auto` writes its fan on/off events (each
   one means a 1-minute Tccd1 average over 80 °C, or a hot GPU) to `fan-auto.log` in the same folder. The
   journal only keeps a day or two (CachyOS caps it at 50 MB), so read these before guessing past temperatures.
