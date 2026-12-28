@@ -41,3 +41,17 @@ cores from the next boot (applied at boot, not live, so running work is not at r
 If it hangs, go back to -10 and tune per core as planned above. If the machine hangs
 right after boot, add `systemd.mask=ryzen-undervolt.service` to the kernel line in the
 boot menu to start on the stock curve.
+
+## Per-core starting point
+
+The CPU's factory per-core ranking (CPPC, the "stars" in Ryzen Master) is readable at
+`/sys/devices/system/cpu/cpu*/cpufreq/amd_pstate_prefcore_ranking` (threads 8-15 are cores 0-7):
+
+| Core | 2 | 6 | 1 | 0 | 5 | 4 | 3 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| Ranking | 196 | 196 | 191 | 186 | 181 | 176 | 171 | 166 |
+
+The top cores (2, 6) get light and game threads and sit at peak boost most, so they are the
+usual first to fail with an aggressive offset; the bottom ones (7, 3) usually take more.
+A tendency, not a rule: per-core testing decides. Apply live with `undervolt` (fish), e.g.
+`undervolt 20 2=10 6=10`.
