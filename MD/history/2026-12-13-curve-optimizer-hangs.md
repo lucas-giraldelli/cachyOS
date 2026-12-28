@@ -55,3 +55,7 @@ The top cores (2, 6) get light and game threads and sit at peak boost most, so t
 usual first to fail with an aggressive offset; the bottom ones (7, 3) usually take more.
 A tendency, not a rule: per-core testing decides. Apply live with `undervolt` (fish), e.g.
 `undervolt 20 2=10 6=10`.
+
+The service is now written by `undervolt --save` / `--boot` (`scripts/undervolt.py`, which
+it installs to `/usr/local/lib/ryzen-undervolt/undervolt.py` and runs at boot with the saved
+values). `ruv.py` is no longer used.
