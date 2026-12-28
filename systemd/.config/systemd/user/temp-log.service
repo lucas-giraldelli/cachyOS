@@ -1,6 +1,7 @@
 [Unit]
-Description=Log CPU/GPU temperatures to ~/.local/state/temp-log
+Description=Log CPU/GPU temperatures and per-core load/clock to ~/.local/state/temp-log
 
 [Service]
 Type=oneshot
 ExecStart=/home/lukesh/scripts/temp-log.sh
+ExecStart=/usr/bin/python3 /home/lukesh/scripts/core-log.py

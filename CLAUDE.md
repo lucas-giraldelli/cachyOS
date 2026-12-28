@@ -83,6 +83,8 @@ This file provides instructions and context for AI coding agents working on this
   `~/.local/state/temp-log/YYYY-MM.csv` (12 months kept). `fan-auto` writes its fan on/off events (each
   one means a 1-minute Tccd1 average over 80 °C, or a hot GPU) to `fan-auto.log` in the same folder. The
   journal only keeps a day or two (CachyOS caps it at 50 MB), so read these before guessing past temperatures.
+  `core-log.py` (same timer) writes per-core busy %, average and peak clock to `cores-YYYY-MM.csv` there:
+  the data for per-core Curve Optimizer tuning.
 
 ### Package Management
 - Use `paru` for everything (wraps pacman + AUR)
