@@ -108,9 +108,29 @@ def magnitude(text):
     return -value
 
 
+def boot_offsets():
+    """What ryzen-undervolt.service applies at the next boot, per core (None if unknown)."""
+    try:
+        line = next(l for l in open(ETC_UNIT) if l.startswith("ExecStart="))
+    except (OSError, StopIteration):
+        return [None] * CORES
+    words = line.split()
+    if "-o" in words:  # the old ruv.py service: -c N -o VALUE
+        count = int(words[words.index("-c") + 1]) if "-c" in words else 1
+        value = int(words[words.index("-o") + 1])
+        return [value if core < count else None for core in range(CORES)]
+    args = [w for w in words[words.index(INSTALLED) + 1:] if not w.startswith("-")] \
+        if INSTALLED in words else []
+    return list(parse(args).values()) if args else [None] * CORES
+
+
 def show():
+    boot = boot_offsets()
+    print("core   now   boot")
     for core in range(CORES):
-        print(f"core {core}: {get_offset(core)}")
+        b = "?" if boot[core] is None else boot[core]
+        mark = "" if boot[core] == get_offset(core) else "  <- changes on reboot"
+        print(f"  {core}   {get_offset(core):>4}   {b:>4}{mark}")
     t = temps()
     if t:
         print(f"Tccd1 {t.get('Tccd1', '?')} °C (real die)   Tctl {t.get('Tctl', '?')} °C")
