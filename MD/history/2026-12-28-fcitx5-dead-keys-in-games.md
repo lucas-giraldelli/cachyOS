@@ -59,3 +59,6 @@ Only an input method fixes that, so fcitx5 was reinstalled alone (`fcitx5-gtk`, 
 These files are not in this repo (fcitx5 rewrites its config, which would replace a stow
 symlink). Loaded addons should be `wayland xcb waylandim keyboard dbus dbusfrontend
 classicui notifications`; check with `fcitx5 -d` output or `fcitx5-remote`.
+
+Confirmed working on 2026-12-28 after a reboot: `'` + `c` gives `ç` in Chromium (WhatsApp), and `'` binds
+fine in Far Far West (no composition box).
