@@ -24,7 +24,7 @@ fish exports, the WhatsApp launcher env and the packages were left behind.
 
 - Removed the `QT_IM_MODULE` / `XMODIFIERS` exports from `fish/config.fish`.
 - Removed `GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx` from `whatsapp.desktop`.
-- Uninstalled fcitx5: `sudo pacman -Rns fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-m17n fcitx5-qt`.
+- Uninstalled fcitx5 and added its packages to `IgnorePkg` in `/etc/pacman.conf`.
 
 Dead keys outside games come from Hyprland's `us` + `intl` keymap alone; no input
 method is needed. The old variables stay in the environment until the next login,

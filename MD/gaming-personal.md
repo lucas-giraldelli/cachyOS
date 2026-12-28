@@ -80,13 +80,27 @@ Works the same in Heroic Games Launcher (paste into the Launch Options field in 
 
 ## Hotkeys & Input Conflicts in Games
 
-### `Ctrl+;` — Reserved by fcitx5
+### fcitx5 — eats hotkeys and dead keys in games (removed 2026-12-28)
 
-fcitx5 (input method framework) binds `Ctrl+;` globally as a clipboard popup shortcut. This intercepts the keybind inside games running under Proton/Wine.
+fcitx5 is an input method framework, made for languages typed through a candidate
+popup (Chinese, Japanese, Korean...). It was installed on 2026-04-20 for pt-BR accents,
+which it is not needed for: the `us` + `intl` keymap in Hyprland already gives the dead
+keys (`'` + `a` = `á`, `'` + `c` = `ç`).
 
-**Root cause**: fcitx5 was installed as an input method for accented characters (pt-BR keyboard). It is not needed — Hyprland handles `us-intl` layout natively.
+While it ran, games under Proton/Wine (XWayland) sent their keys through it over XIM:
 
-**Fix applied**: fcitx5 removed entirely. Keyboard configured directly in Hyprland:
+- `Ctrl+;` and `Super+;` opened its clipboard popup instead of reaching the game.
+- `'`, `` ` ``, `~`, `^` and `"` were eaten as dead keys even with the `game` submap
+  active, because fcitx5 applies its own `keyboard-us-intl` method and ignores the keymap
+  switch in `game-submap.sh`. Its composition box showed up in the top-left corner.
+
+The 2026-04-21 "removal" only dropped the Hyprland autostart and `environment.d` vars.
+The packages (and their `/etc/xdg/autostart` entry) and the `XMODIFIERS=@im=fcitx`
+export in `fish/config.fish` stayed, and fish starts Hyprland, so every app inherited it.
+
+**Fix applied (2026-12-28)**: packages uninstalled and blocked in `IgnorePkg`, the fish
+exports and the WhatsApp launcher env removed. See
+`MD/history/2026-12-28-fcitx5-dead-keys-in-games.md`. The keyboard comes from Hyprland alone:
 ```lua
 -- ~/.config/hypr/hyprland.lua
 hl.config({
@@ -97,7 +111,8 @@ hl.config({
 })
 ```
 
-`Ctrl+;` is now free for use in games.
+If a game eats a key again, check `XMODIFIERS` in `/proc/<game pid>/environ` and
+`pgrep -a fcitx5` first.
 
 ### `ALT` binds — game mode submap
 
