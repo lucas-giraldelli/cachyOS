@@ -1,7 +1,5 @@
 source /usr/share/cachyos-fish-config/cachyos-config.fish
 
-set -x QT_IM_MODULE fcitx
-set -x XMODIFIERS @im=fcitx
 
 function cachy
     cd ~/projects/cachyOS && agy --dangerously-skip-permissions
