@@ -33,3 +33,11 @@ Path of Exile 2 under 90 °C. The machine then hung twice in one day and had to 
 - If it still hangs: disable the service for a few days to confirm the undervolt is the
   cause, then tune each core on its own (stress one core at a time, back off the one that
   fails) instead of a single all-core value.
+
+## 2026-12-28 - Trying -15
+
+-10 ran 8+ days without a hang, under heavy load. The service now applies **-15** on all
+cores from the next boot (applied at boot, not live, so running work is not at risk).
+If it hangs, go back to -10 and tune per core as planned above. If the machine hangs
+right after boot, add `systemd.mask=ryzen-undervolt.service` to the kernel line in the
+boot menu to start on the stock curve.
