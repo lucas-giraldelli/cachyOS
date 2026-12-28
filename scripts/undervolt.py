@@ -156,7 +156,7 @@ def save(offsets):
         f.write(unit)
     os.chown(REPO_UNIT, owner.st_uid, owner.st_gid)
     subprocess.run(["systemctl", "daemon-reload"], check=True)
-    print(f"saved as the boot value: undervolt {args}")
+    print(f"saved as the boot value: undervolt {args}\n")
 
 
 def main(args):
@@ -183,9 +183,9 @@ def main(args):
         else:
             for core, value in enumerate(offsets):
                 set_offset(core, value)
-    show()
     if keep:
         save(offsets)
+    show()
 
 
 def parse(args):
