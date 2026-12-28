@@ -80,7 +80,7 @@ Works the same in Heroic Games Launcher (paste into the Launch Options field in 
 
 ## Hotkeys & Input Conflicts in Games
 
-### fcitx5 — eats hotkeys and dead keys in games (removed 2026-12-28)
+### fcitx5 — eats hotkeys and dead keys in games (locked down 2026-12-28)
 
 fcitx5 is an input method framework, made for languages typed through a candidate
 popup (Chinese, Japanese, Korean...). It was installed on 2026-04-20 for pt-BR accents,
@@ -98,9 +98,11 @@ The 2026-04-21 "removal" only dropped the Hyprland autostart and `environment.d`
 The packages (and their `/etc/xdg/autostart` entry) and the `XMODIFIERS=@im=fcitx`
 export in `fish/config.fish` stayed, and fish starts Hyprland, so every app inherited it.
 
-**Fix applied (2026-12-28)**: packages uninstalled and blocked in `IgnorePkg`, the fish
-exports and the WhatsApp launcher env removed. See
-`MD/history/2026-12-28-fcitx5-dead-keys-in-games.md`. The keyboard comes from Hyprland alone:
+**Fix applied (2026-12-28)**: the fish exports and the WhatsApp launcher env removed, and
+fcitx5 reinstalled alone with its `xim`, clipboard, quickphrase and other addons disabled, so
+only Wayland clients reach it. It is still needed for Chromium, whose built-in compose table
+turns `'` + `c` into `ć`. See `MD/history/2026-12-28-fcitx5-dead-keys-in-games.md`.
+The keymap itself comes from Hyprland:
 ```lua
 -- ~/.config/hypr/hyprland.lua
 hl.config({
@@ -111,8 +113,8 @@ hl.config({
 })
 ```
 
-If a game eats a key again, check `XMODIFIERS` in `/proc/<game pid>/environ` and
-`pgrep -a fcitx5` first.
+If a game eats a key again, check `XMODIFIERS` in `/proc/<game pid>/environ` and that
+fcitx5 did not load `xim` first.
 
 ### `ALT` binds — game mode submap
 
