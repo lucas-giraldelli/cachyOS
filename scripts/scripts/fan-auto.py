@@ -42,8 +42,18 @@ WINDOW = 12  # samples in the CPU average (STEP * WINDOW = 60 s)
 SYNC = 30  # seconds between checks of the plug's real state
 
 
+EVENTS = Path.home() / ".local/state/temp-log/fan-auto.log"  # beside temp-log's CSVs
+
+
 def log(msg):
+    """To the journal, and to EVENTS: the journal here only keeps a day or two (50 MB cap)."""
     print(msg, flush=True)
+    try:
+        EVENTS.parent.mkdir(parents=True, exist_ok=True)
+        with EVENTS.open("a") as f:
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S')} {msg}\n")
+    except OSError:
+        pass
 
 
 class Plug:
