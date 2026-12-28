@@ -1,0 +1,6 @@
+[Unit]
+Description=Log CPU/GPU temperatures to ~/.local/state/temp-log
+
+[Service]
+Type=oneshot
+ExecStart=/home/lukesh/scripts/temp-log.sh
