@@ -1,0 +1,11 @@
+[Unit]
+Description=Flight recorder: CPU temps and per-core load/clock every 2 s, synced to disk (for hangs)
+
+[Service]
+ExecStart=/usr/bin/python3 /home/lukesh/scripts/blackbox.py
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target

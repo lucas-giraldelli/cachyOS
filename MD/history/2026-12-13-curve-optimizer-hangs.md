@@ -65,4 +65,5 @@ values). `ruv.py` is no longer used.
 -15 on all cores ran ~2 h clean (gaming included, no MCE). From ~17:25 the two lowest-ranked cores
 (3 and 7) run at -20 live (`undervolt 15 7=20 3=20`); the boot value stays -15 everywhere. If it runs a
 few days clean with games and agents, save it with `--save`. A hang means one of those two cores:
-back it to -15. `~/.local/state/temp-log/` shows the temperature and load of the minute before a hang.
+back it to -15. `~/.local/state/temp-log/blackbox/` (2 s rows, synced to disk) shows the seconds before a
+hang: which core was busy and at what clock.

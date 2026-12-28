@@ -85,6 +85,9 @@ This file provides instructions and context for AI coding agents working on this
   journal only keeps a day or two (CachyOS caps it at 50 MB), so read these before guessing past temperatures.
   `core-log.py` (same timer) writes per-core busy %, average and peak clock to `cores-YYYY-MM.csv` there:
   the data for per-core Curve Optimizer tuning.
+- **After a hard hang**: read `~/.local/state/temp-log/blackbox/` (newest file, last lines). `blackbox.service`
+  (user, `scripts/scripts/blackbox.py`) writes Tccd1, Tctl, load, window and per-core busy %/clock every 2 s
+  and fdatasyncs each line, so it holds the seconds before the hang (minute rows can lose ~90 s). 48 h kept.
 
 ### Package Management
 - Use `paru` for everything (wraps pacman + AUR)
