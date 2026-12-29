@@ -1,5 +1,5 @@
 [Unit]
-Description=5800X3D undervolt: Curve Optimizer -15 on all cores
+Description=5800X3D undervolt: Curve Optimizer -15 on all cores, core 3 at -20, core 7 at -20
 # Written by `undervolt --save` (scripts/undervolt.py), runtime only: a boot without
 # this service brings the stock curve back. Unstable (hangs, games closing)?
 # systemctl disable ryzen-undervolt, reboot, then back off the failing core.
@@ -9,7 +9,7 @@ ConditionPathExists=/sys/kernel/ryzen_smu_drv/version
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /usr/local/lib/ryzen-undervolt/undervolt.py 15
+ExecStart=/usr/bin/python3 /usr/local/lib/ryzen-undervolt/undervolt.py 15 3=20 7=20
 RemainAfterExit=yes
 
 [Install]

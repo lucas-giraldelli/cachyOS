@@ -67,3 +67,13 @@ values). `ruv.py` is no longer used.
 few days clean with games and agents, save it with `--save`. A hang means one of those two cores:
 back it to -15. `~/.local/state/temp-log/blackbox/` (2 s rows, synced to disk) shows the seconds before a
 hang: which core was busy and at what clock.
+
+## 2026-12-29 - 3 and 7 saved at -20, trying 4 and 5 at -17 (live only)
+
+Cores 3 and 7 ran ~9 h clean at -20 (17:25 to 02:15), including 3.5 h of Far Far West alongside
+agent Godot test runs (load ~10, Tccd1 ~88 °C average). Saved as the boot value:
+`undervolt 15 3=20 7=20`. Steps are any whole number 0-30 (no decimals); from here cores move 2 at
+a time. Per-core logging (`cores-2026-12.csv`, 375 min) matched the factory ranking: cores 2 and 6
+spend over half of the time at peak clock (~4.54 GHz), often at light load, so they stay at -15. Cores
+4 and 5 look like 3 and 7 (little use, ~20 % of minutes at peak) and are next: from 02:16 they run at
+-17 live (`undervolt 4=17 5=17`). A hang now points at 4 or 5; reboot returns to the saved values.
