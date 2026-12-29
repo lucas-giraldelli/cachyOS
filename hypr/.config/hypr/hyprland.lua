@@ -41,7 +41,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("qs -p ~/projects/smart-shell/shell -n")
     -- Wrayclast Exile price-check overlay (~/projects/wrayclast-exile), Ctrl+D in game
     hl.exec_cmd("qs -p ~/projects/wrayclast-exile/shell -n")
-    hl.exec_cmd("~/projects/wrayclast-exile/cli/target/release/wrayclast tray")
+    -- hl.exec_cmd("~/projects/wrayclast-exile/cli/target/release/wrayclast tray") -- tray icon opened on demand only
     -- hl.exec_cmd("mako") -- replaced by smart-shell's notification popups
     -- Static wallpaper
     -- hl.exec_cmd("awww-daemon && awww img ~/Pictures/pkmn.png")
