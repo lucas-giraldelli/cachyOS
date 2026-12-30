@@ -83,3 +83,10 @@ spend over half of the time at peak clock (~4.54 GHz), often at light load, so t
 Cores 4 and 5 ran ~22 h clean at -17 across a reboot (work, agent Godot runs, and a ~2 h Far Far
 West session at load ~9 with Tccd1 averaging 86 °C). Saved as the boot value: 0/1/2/6 at -15, 4/5 at
 -17, 3/7 at -20. The favourite cores (2 and 6) stay at -15; the next candidates are 0 and 1.
+
+## 2026-12-30 - Trying 0 and 1 at -17 (live only)
+
+From 11:07 cores 0 and 1 run at -17 live (`undervolt 0=17 1=17`); boot stays 0/1/2/6 -15, 4/5 -17, 3/7 -20.
+Overnight before this: 23 h up, no MCE; one `godot --headless --import` SIGSEGV (SEGV_MAPERR) at 01:30,
+taken as a Godot bug since nothing else crashed and the machine stayed up. If Godot crashes recur, suspect
+the CPU. A hang now points at 0 or 1, which reach peak clock more often than 3/4/5/7.
