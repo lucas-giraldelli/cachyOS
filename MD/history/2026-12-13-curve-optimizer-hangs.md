@@ -77,3 +77,9 @@ a time. Per-core logging (`cores-2026-12.csv`, 375 min) matched the factory rank
 spend over half of the time at peak clock (~4.54 GHz), often at light load, so they stay at -15. Cores
 4 and 5 look like 3 and 7 (little use, ~20 % of minutes at peak) and are next: from 02:16 they run at
 -17 live (`undervolt 4=17 5=17`). A hang now points at 4 or 5; reboot returns to the saved values.
+
+## 2026-12-30 - 4 and 5 saved at -17
+
+Cores 4 and 5 ran ~22 h clean at -17 across a reboot (work, agent Godot runs, and a ~2 h Far Far
+West session at load ~9 with Tccd1 averaging 86 °C). Saved as the boot value: 0/1/2/6 at -15, 4/5 at
+-17, 3/7 at -20. The favourite cores (2 and 6) stay at -15; the next candidates are 0 and 1.
