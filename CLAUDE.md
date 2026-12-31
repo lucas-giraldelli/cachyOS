@@ -85,6 +85,10 @@ This file provides instructions and context for AI coding agents working on this
   journal only keeps a day or two (CachyOS caps it at 50 MB), so read these before guessing past temperatures.
   `core-log.py` (same timer) writes per-core busy %, average and peak clock to `cores-YYYY-MM.csv` there:
   the data for per-core Curve Optimizer tuning.
+- **Frame logs (every Steam game)**: `steam.desktop` starts Steam with `MANGOHUD=1` and `mangohud/.config/MangoHud/MangoHud.conf`
+  hides the HUD and logs every frame to `~/.local/state/temp-log/fps/<game>_<date>.csv` (+ `_summary.csv` with avg,
+  1% and 0.1% lows). `scripts/scripts/p99.py [csv]` gives frame time percentiles; `poe2-watch.py` follows PoE2 live.
+  The old `~/benchmarks` folder is archived in `~/.local/state/temp-log/archive/benchmarks/`.
 - **After a hard hang**: read `~/.local/state/temp-log/blackbox/` (newest file, last lines). `blackbox.service`
   (user, `scripts/scripts/blackbox.py`) writes Tccd1, Tctl, load, window and per-core busy %/clock every 2 s
   and fdatasyncs each line, so it holds the seconds before the hang (minute rows can lose ~90 s). 48 h kept.
