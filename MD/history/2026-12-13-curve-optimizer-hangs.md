@@ -90,3 +90,10 @@ From 11:07 cores 0 and 1 run at -17 live (`undervolt 0=17 1=17`); boot stays 0/1
 Overnight before this: 23 h up, no MCE; one `godot --headless --import` SIGSEGV (SEGV_MAPERR) at 01:30,
 taken as a Godot bug since nothing else crashed and the machine stayed up. If Godot crashes recur, suspect
 the CPU. A hang now points at 0 or 1, which reach peak clock more often than 3/4/5/7.
+
+## 2026-12-31 - 0 and 1 saved at -17
+
+Cores 0 and 1 ran ~8 h clean at -17 on 2026-12-30 (including 1.5 h of Far Far West with agent C++
+builds alongside); every crash that day was an agent's own test binary, each failing at the same address
+on different cores. The live value was lost when the PC was rebooted to install the niche exhaust fan,
+then applied and saved again: boot is now 17 on all cores, 2 and 6 (the favourites) at -15, 3 and 7 at -20.
