@@ -34,7 +34,7 @@ IP_HINT = "192.168.100.103"  # DHCP; rediscovered by id when it stops answering
 DEVICES = Path.home() / ".config/tuya/devices.json"
 COMFY_DIR = Path.home() / "ComfyUI"
 
-CPU_ON, CPU_OFF = 80.0, 75.0  # Tccd1, 1-minute average
+CPU_ON, CPU_OFF = 72.0, 68.0  # Tccd1, 1-minute average (72 since the niche exhaust fan, 2026-12-31)
 GPU_ON, GPU_OFF = 70, 60
 OFF_AFTER = 180  # seconds everything must stay calm before the fan goes off
 STEP = 5
