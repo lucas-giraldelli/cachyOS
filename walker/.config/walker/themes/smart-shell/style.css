@@ -15,7 +15,7 @@
 * {
   all: unset;
   font-family: "Inter";
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -49,7 +49,7 @@ scrollbar { opacity: 0; }
 .input {
   caret-color: @accent;
   color: @text;
-  font-size: 15px;
+  font-size: 17px;
 }
 .input placeholder { color: @faint; opacity: 1; }
 .input selection { background: alpha(@accent, 0.3); }
@@ -74,11 +74,11 @@ row:selected .item-box {
 }
 
 .item-text { font-weight: 500; }
-.item-subtext { font-size: 11px; color: @faint; }
+.item-subtext { font-size: 13px; color: @faint; }
 .item-image-text { font-size: 22px; }
 .item-quick-activation { opacity: 0; }
 
-.calc .item-text { font-size: 20px; font-weight: 600; color: @text; }
+.calc .item-text { font-size: 22px; font-weight: 600; color: @text; }
 
 .symbols .item-image { font-size: 20px; }
 
